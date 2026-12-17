@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>VOLT BINARY - Deriv Connection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>VOLT BINARY</h1>
+  <h2>Connecting to Deriv...</h2>
+  <p id="status">Please wait.</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+
+    if (code) {
+      document.getElementById("status").textContent =
+        "Authorization received. Secure connection setup is next.";
+    } else {
+      document.getElementById("status").textContent =
+        "No authorization code received. Please connect again.";
+    }
+  </script>
+</body>
+</html>
