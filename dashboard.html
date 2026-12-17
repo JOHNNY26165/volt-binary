@@ -1,65 +1,140 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOLT BINARY Dashboard</title>
+<title>VOLT BINARY</title>
 <style>
-body {
-  margin: 0;
-  background: #071426;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 30px 15px;
-}
-h1 { color: #00e5ff; }
-.card {
-  background: #10243c;
-  padding: 25px;
-  margin: 20px auto;
-  border-radius: 15px;
-  max-width: 420px;
-}
-button {
-  background: #00d9ef;
-  color: #061426;
-  border: none;
-  padding: 15px 25px;
-  border-radius: 8px;
-  font-weight: bold;
-  margin: 10px;
-  cursor: pointer;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px;background:#111b2d;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#32e6a1;font-size:23px;font-weight:bold}
+main{padding:15px;max-width:1100px;margin:auto}
+.card{background:#121d30;border:1px solid #263650;border-radius:12px;padding:16px;margin:12px 0}
+h2{font-size:18px;color:#32e6a1}
+button,select,input{padding:12px;border-radius:8px;border:1px solid #34435c;background:#1a2940;color:white;margin:5px 0}
+button{cursor:pointer;font-weight:bold}
+.green{background:#087e59}
+.red{background:#a72e40}
+input,select{width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.value{font-size:25px;font-weight:bold}
+.muted{color:#9aabc4;font-size:13px}
+canvas{width:100%;height:190px;background:#0a1425;border-radius:8px}
+.status{color:#ffc76b}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<h1>VOLT BINARY</h1>
-<p>Your trading dashboard</p>
-
+<header>
+<div class="logo">⚡ VOLT BINARY</div>
+<div class="muted">TRADING TERMINAL</div>
+</header>
+<main>
 <div class="card">
-<h2>Welcome Trader</h2>
-<p>Connect your Deriv account to continue.</p>
-<button onclick="connectDeriv()">Connect Deriv</button>
+<h2>ACCOUNT CONNECTION</h2>
+<label>Account mode</label>
+<select id="mode">
+<option value="demo">DEMO ACCOUNT</option>
+<option value="live">LIVE ACCOUNT</option>
+</select>
+<p id="connection" class="status">Not connected</p>
+<button class="green" onclick="connectDeriv()">CONNECT DERIV</button>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="muted">ACCOUNT BALANCE</div>
+<div class="value" id="balance">--</div>
+</div>
+<div class="card">
+<div class="muted">TRADING STATUS</div>
+<div class="value" id="tradeStatus">READY</div>
+</div>
 </div>
 
 <div class="card">
-<h2>Trading Account</h2>
-<p id="status">Not connected</p>
-<button onclick="alert('Demo trading setup coming next!')">
-Demo Account
-</button>
+<h2>MARKET SELECTION</h2>
+<select id="market">
+<option value="R_10">Volatility 10</option>
+<option value="R_25">Volatility 25</option>
+<option value="R_50">Volatility 50</option>
+<option value="R_75">Volatility 75</option>
+<option value="R_100">Volatility 100</option>
+</select>
+<canvas id="chart" width="900" height="300"></canvas>
+<p class="muted">Chart will display when live market data is connected.</p>
 </div>
+
+<div class="card">
+<h2>TRADE SETTINGS</h2>
+<label>Trade amount</label>
+<input id="amount" type="number" min="0.35" step="0.01" value="1">
+<label>Duration (ticks)</label>
+<input id="duration" type="number" min="1" value="5">
+<label>Contract type</label>
+<select id="contract">
+<option value="CALL">RISE</option>
+<option value="PUT">FALL</option>
+<option value="DIGITOVER">DIGIT OVER</option>
+<option value="DIGITUNDER">DIGIT UNDER</option>
+</select>
+<button class="green" onclick="placeTrade()">PLACE TRADE</button>
+<p id="tradeMessage" class="muted">Waiting for account connection.</p>
+</div>
+
+<div class="card">
+<h2>AUTOMATIC TRADING</h2>
+<label>Maximum daily loss</label>
+<input type="number" id="stopLoss" value="10">
+<label>Daily profit target</label>
+<input type="number" id="takeProfit" value="10">
+<button class="green" onclick="startBot()">START BOT</button>
+<button class="red" onclick="stopBot()">STOP BOT</button>
+<p id="botStatus" class="status">Bot stopped</p>
+</div>
+
+<div class="card">
+<h2>TRADING HISTORY</h2>
+<div id="history" class="muted">No trades yet.</div>
+</div>
+</main>
 
 <script>
-function connectDeriv() {
-  const APP_ID = "YOUR_APP_ID";
+let connected=false;
+let botRunning=false;
 
-  window.location.href =
-    "https://oauth.deriv.com/oauth2/authorize?app_id=" + APP_ID;pat_ea06b4e8ed45de10b3a78607309d873dcea525c9c2763d71ebc96c8b5e51fe12
+function connectDeriv(){
+ document.getElementById("connection").textContent=
+ "Deriv authorization must be configured.";
+ alert("Secure Deriv OAuth connection is the next integration step.");
 }
-  
+
+function placeTrade(){
+ if(!connected){
+  alert("Connect and authorize your Deriv account first.");
+  return;
+ }
+ document.getElementById("tradeMessage").textContent=
+ "Trading API integration is required before placing trades.";
+}
+
+function startBot(){
+ if(!connected){
+  alert("Connect Deriv before starting the bot.");
+  return;
+ }
+ botRunning=true;
+ document.getElementById("botStatus").textContent=
+ "Bot awaiting secure trading integration.";
+}
+
+function stopBot(){
+ botRunning=false;
+ document.getElementById("botStatus").textContent="Bot stopped.";
+}
 </script>
 </body>
 </html>
