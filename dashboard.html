@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLT BINARY Dashboard</title>
+<style>
+body {
+  margin: 0;
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px 15px;
+}
+h1 { color: #00e5ff; }
+.card {
+  background: #10243c;
+  padding: 25px;
+  margin: 20px auto;
+  border-radius: 15px;
+  max-width: 420px;
+}
+button {
+  background: #00d9ef;
+  color: #061426;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<h1>VOLT BINARY</h1>
+<p>Your trading dashboard</p>
+
+<div class="card">
+<h2>Welcome Trader</h2>
+<p>Connect your Deriv account to continue.</p>
+<button onclick="connectDeriv()">Connect Deriv</button>
+</div>
+
+<div class="card">
+<h2>Trading Account</h2>
+<p id="status">Not connected</p>
+<button onclick="alert('Demo trading setup coming next!')">
+Demo Account
+</button>
+</div>
+
+<script>
+function connectDeriv() {
+  alert("Deriv OAuth connection will be configured next.");
+}
+</script>
+</body>
+</html>
